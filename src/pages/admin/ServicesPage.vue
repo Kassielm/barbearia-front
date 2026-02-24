@@ -131,7 +131,7 @@ function handleSave() {
   if (editingService.value) {
     const idx = services.value.findIndex((s) => s.id === editingService.value!.id)
     if (idx !== -1) {
-      services.value[idx] = { ...services.value[idx], ...form.value }
+      services.value[idx] = { ...services.value[idx]!, ...form.value }
     }
     toastStore.success('Serviço atualizado!')
   } else {
@@ -149,8 +149,8 @@ function handleSave() {
 function toggleService(id: string) {
   const idx = services.value.findIndex((s) => s.id === id)
   if (idx !== -1) {
-    services.value[idx].active = !services.value[idx].active
-    toastStore.info(services.value[idx].active ? 'Serviço ativado' : 'Serviço desativado')
+    services.value[idx]!.active = !services.value[idx]!.active
+    toastStore.info(services.value[idx]!.active ? 'Serviço ativado' : 'Serviço desativado')
   }
 }
 

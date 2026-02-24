@@ -20,7 +20,7 @@ const form = reactive({
   clientName: '',
   clientPhone: '',
   serviceId: '',
-  date: new Date().toISOString().split('T')[0],
+  date: new Date().toISOString().split('T')[0] || '',
   time: '',
   notes: '',
 })
@@ -141,7 +141,7 @@ function resetForm() {
   form.clientName = ''
   form.clientPhone = ''
   form.serviceId = ''
-  form.date = new Date().toISOString().split('T')[0]
+  form.date = new Date().toISOString().split('T')[0] || ''
   form.time = ''
   form.notes = ''
   step.value = 1

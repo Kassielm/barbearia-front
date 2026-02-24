@@ -120,7 +120,7 @@ function changeDate(delta: number) {
 function updateStatus(id: string, status: AppointmentStatus) {
   const idx = appointments.value.findIndex((a) => a.id === id)
   if (idx !== -1) {
-    appointments.value[idx] = { ...appointments.value[idx], status }
+    appointments.value[idx] = { ...appointments.value[idx]!, status }
   }
 }
 

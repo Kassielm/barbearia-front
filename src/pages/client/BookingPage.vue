@@ -115,7 +115,7 @@ const availableDates = computed(() => {
     // Skip Sundays (0)
     if (dayOfWeek !== 0) {
       dates.push({
-        value: d.toISOString().split('T')[0],
+        value: d.toISOString().split('T')[0] || '',
         dayName: d.toLocaleDateString('pt-BR', { weekday: 'short' }),
         dayNumber: d.getDate(),
         monthName: d.toLocaleDateString('pt-BR', { month: 'short' }),

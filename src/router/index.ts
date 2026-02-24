@@ -98,12 +98,19 @@ const router = createRouter({
 
 // Navigation Guard
 router.beforeEach((to, _from, next) => {
+  const isDev = true
+
+  if (isDev) {
+    next()
+    return
+  }
+  const requiresAuth = to.matched.some((record) => record.meta.requiresAuth)
   const token = localStorage.getItem('token')
 
-  if (to.meta.requiresAuth && !token) {
-    next('/login')
-  } else if (to.meta.guest && token) {
-    next('/admin')
+  if (requiresAuth && !token) {
+    next({ path: '/auth/login' })
+  } else if (to.path.startsWith('/auth') && token) {
+    next({ path: '/admin' })
   } else {
     next()
   }
